@@ -24,7 +24,3 @@ urlpatterns = [
     path("guests/", include("guests.urls")),
     path("payments/", include("payments.urls")),
 ]
-
-admin.site.site_header = "KLM Admin"
-admin.site.site_title = "KLM Admin Portal"
-admin.site.index_title = "Welcome to KLM Admin Portal"

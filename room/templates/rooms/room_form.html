@@ -3,9 +3,9 @@
 {% block content %}
 <div class="container mt-4">
 	<h2>{{ form.instance.pk|yesno:"Edit Room,Add Room" }}</h2>
-	<form method="post" novalidate>
+	<form method="post">
 		{% csrf_token %} 
-        {{ form | crispy }}
+        {{ form }}
 		<button class="btn btn-success" type="submit">Save</button>
 		<a href="{% url 'room_list' %}" class="btn btn-secondary">Cancel</a>
 	</form>
