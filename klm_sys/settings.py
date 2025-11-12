@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     "payments",
     "crispy_forms",
     "crispy_bootstrap5",
+    "dashboard",
+    "employees",
 ]
 
 MIDDLEWARE = [

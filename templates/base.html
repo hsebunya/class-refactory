@@ -17,10 +17,13 @@
           <li class="nav-item"><a class="nav-link" href="{% url 'payment_list' %}">Payments</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'category_list' %}">Categories</a></li>
           <li class="nav-item"><a class="nav-link" href="{% url 'booking_list' %}">Booking List</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'dashboard_list' %}">Dashboard </a></li>
+
         </ul>
       </div>
     </div>
   </nav>
   {% block content %}{% endblock %}
+
 </body>
 </html>
