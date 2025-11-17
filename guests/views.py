@@ -9,7 +9,16 @@ def guest_list(request):
 
 
 def guest_create(request):
-    context = {"form": []}
+    if request.method =="POST":
+        form = GuestForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect ('guest_list')
+    else:
+        form = GuestForm()
+
+        
+    context = {"form":form}
     return render(request, "guests/guest_form.html", context)
 
 
