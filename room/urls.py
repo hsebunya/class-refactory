@@ -7,5 +7,4 @@ urlpatterns = [
     path("<int:pk>/edit/", views.room_edit, name="room_edit"),
     path("categories/", views.category_list, name="category_list"),
     path("categories/create/", views.category_create, name="category_create"),
-    path("dashboard/", views.dashboard_list, name="dashboard_list"),
 ]
