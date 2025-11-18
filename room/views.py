@@ -11,17 +11,38 @@ def room_list(request):
 def room_create(request):
     if request.method == 'POST':
         form = RoomForm(request.POST)
-        if form.is_vadid():
+        if form.is_valid():
             form.save()
             return redirect ('room_list')
     else:
         form = RoomForm()
     context = {"form": []}
     return render(request, "rooms/room_form.html", context)
+# another way to do the above
+##def room_create(request):
+    #if request.method == 'POST':
+        #form_data = request.POST
+       # room_number = form_data.get('number')
+        #room_category = form_data.get('category')
+        #is_available = form_data.get('is_available')
 
-
+       # room = Room()
+        #room.number = room_number
+        #room.category = room_category
+        #room.is_available = is_available
+       # room.save()
+    #return redirect ('room_list')
+    
 def room_edit(request, pk):
-    context = {"form": []}
+    room= get_object_or_404(Room,pk=pk)
+    if request.method == "POST":
+        form = RoomForm(request.POST,instance=room)
+        if form.is_valid():
+            form.save()
+            return redirect("room_list")
+    else:
+        form = RoomForm(instance=room)
+    context = {"form":form}
     return render(request, "rooms/room_form.html", context)
 
 

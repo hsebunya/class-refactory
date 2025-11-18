@@ -13,7 +13,7 @@ def guest_create(request):
         form = GuestForm(request.POST)
         if form.is_valid():
             form.save()
-            return redirect ('guest_list')
+            return redirect('guest_list')
     else:
         form = GuestForm()
 
@@ -23,7 +23,15 @@ def guest_create(request):
 
 
 def booking_create(request):
-    context = {"form": []}
+    if request.method == "POST":
+        form = BookingForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('')
+    else:
+        form = BookingForm()
+    
+    context = {"form":form}
     return render(request, "guests/booking_form.html", context)
 
 

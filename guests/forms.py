@@ -17,6 +17,22 @@ class GuestForm(forms.ModelForm):
         if len(first_name)<2:
             raise forms.ValidationError("please enter more than two characters")
         return first_name 
+    def clean_phone_number(self):
+        phone = self.cleaned_data.get("phone_number")
+        if phone:
+            # Must start with +256
+            if not phone.startswith("+256"):
+                raise forms.ValidationError("Phone number must start with +256.")
+            # Must be +256 + 9 digits (total length = 13)
+            if len(phone) != 13:
+                raise forms.ValidationError(
+                    "Phone number must be +256 followed by 9 digits."
+                )
+            # Must be unique
+        if Guest.objects.filter(phone_number=phone).exists():
+                raise forms.ValidationError("This phone number is already registered.")
+        return phone
+        
 
 class BookingForm(forms.ModelForm):
     class Meta:

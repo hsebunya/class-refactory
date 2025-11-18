@@ -1,5 +1,5 @@
 from django import forms
-from .models import Room, RoomCategory
+from .models import Room, RoomCategory 
 
 # Create the forms directly according to the models field. 
 class RoomForm(forms.ModelForm):
@@ -15,13 +15,7 @@ class RoomForm(forms.ModelForm):
             "number": {'required':'Please, number should be provided'},
             "category":{'category': 'Please, category should be provided'}}
         
-    def clean_number(self):
-        number_field = self.cleaned_data['number']
-        if len(number_field)< 2:
-            raise forms.ValidationError("Please Enter more than 2 characters")
-        
-        return number_field 
-        
+   
 class RoomCategoryForm(forms.ModelForm):
     class Meta:
         model= RoomCategory
