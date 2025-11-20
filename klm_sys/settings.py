@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "guests",
     "room",
     "payments",
+    "staff",
     "crispy_forms",
     "crispy_bootstrap5",
 ]
@@ -130,3 +131,5 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
+
+AUTH_USER_MODEL = "staff.Staff"  # custom user model , make sure the second staff is the class name in models.py
